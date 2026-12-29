@@ -1,17 +1,22 @@
 function upDate(previewPic) {
-	console.log("upDate");
-	console.log(previewPic.alt);
-	console.log(previewPic.src);
-
-	var zone = document.getElementById("image");
-	zone.innerHTML = previewPic.alt;
-	zone.style.backgroundImage = "url('" + previewPic.src + "')";
+  console.log("upDate:", previewPic.alt);
+  const imageDiv = document.getElementById("image");
+  imageDiv.style.backgroundImage = "url('" + previewPic.src + "')";
+  imageDiv.textContent = previewPic.alt;
 }
 
 function unDo() {
-	console.log("unDo");
+  console.log("unDo");
+  const imageDiv = document.getElementById("image");
+  imageDiv.style.backgroundImage = "url('')";
+  imageDiv.textContent = "Hover over an image below to display here.";
+}
 
-	var zone = document.getElementById("image");
-	zone.style.backgroundImage = "url('')";
-	zone.innerHTML = "Hover over an image below to display here.";
+function setTabFocus() {
+  console.log("setTabFocus triggered");
+  const images = document.querySelectorAll(".preview");
+
+  for (let i = 0; i < images.length; i++) {
+    images[i].setAttribute("tabindex", "0");
+  }
 }
